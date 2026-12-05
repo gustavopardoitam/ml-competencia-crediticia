@@ -50,6 +50,8 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
 
     # Estructura de crédito e interacciones
     df["non_re_lines"] = df["NumberOfOpenCreditLinesAndLoans"] - df["NumberRealEstateLoansOrLines"]
+    # EDA (01_eda_karla): sin líneas abiertas → ~26% de impago, el extremo de la "U"
+    df["no_credit_lines"] = (df["NumberOfOpenCreditLinesAndLoans"] == 0).astype(int)
     df["age_x_util"] = df["age"] * df["util_clip"]
     df["late_x_util"] = df["total_late"].fillna(0) * df["util_clip"]
     return df

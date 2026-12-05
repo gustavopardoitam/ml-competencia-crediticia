@@ -1,0 +1,38 @@
+{
+  "features": "prepare() - 29 columnas (set fijo 06)",
+  "lightgbm": {
+    "num_leaves": 14,
+    "min_child_samples": 421,
+    "subsample": 0.8212,
+    "colsample_bytree": 0.5066,
+    "reg_lambda": 0.5382,
+    "reg_alpha": 7.1639,
+    "min_split_gain": 0.4528,
+    "learning_rate": 0.02,
+    "n_estimators": 627
+  },
+  "xgboost": {
+    "max_depth": 3,
+    "min_child_weight": 18.3158,
+    "subsample": 0.7641,
+    "colsample_bytree": 0.858,
+    "reg_lambda": 6.7122,
+    "reg_alpha": 0.6727,
+    "gamma": 1.1755,
+    "learning_rate": 0.02,
+    "n_estimators": 1121
+  },
+  "extratrees": {
+    "min_samples_leaf": 30,
+    "max_features": 0.3,
+    "n_estimators": 500
+  },
+  "logreg_woe": {
+    "variante": "woe_ext \u00b7 C=1.0"
+  },
+  "pesos": {
+    "lightgbm": 0.6,
+    "xgboost": 0.2,
+    "extratrees": 0.2
+  }
+}

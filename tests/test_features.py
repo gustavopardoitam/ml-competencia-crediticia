@@ -33,6 +33,30 @@ def test_debt_amount_rules():
     assert out["debt_ratio_valid"].iloc[1] == 0.5 and out["debt_amount"].iloc[1] == 2000.0
 
 
+def test_no_credit_lines_flag():
+    out = prepare(pd.DataFrame([
+        _row(NumberOfOpenCreditLinesAndLoans=0),
+        _row(NumberOfOpenCreditLinesAndLoans=3),
+    ]))
+    assert list(out["no_credit_lines"]) == [1, 0]
+
+
+SET_FIJO_06 = [
+    "RevolvingUtilizationOfUnsecuredLines", "age", "NumberOfTime30-59DaysPastDueNotWorse",
+    "DebtRatio", "MonthlyIncome", "NumberOfOpenCreditLinesAndLoans", "NumberOfTimes90DaysLate",
+    "NumberRealEstateLoansOrLines", "NumberOfTime60-89DaysPastDueNotWorse", "NumberOfDependents",
+    "late_sentinel", "income_missing", "income_zero", "dependents_missing",
+    "total_late", "max_late", "any_late", "late_severity", "util_clip", "util_gt1",
+    "log_income", "debt_ratio_valid", "debt_amount", "log_debt_amount", "income_per_dep",
+    "non_re_lines", "no_credit_lines", "age_x_util", "late_x_util",
+]
+
+
+def test_set_fijo_06():
+    """El set fijo del notebook 06 (29 columnas, en este orden): cambiarlo invalida la comparación."""
+    assert list(prepare(pd.DataFrame([_row()])).columns) == SET_FIJO_06
+
+
 def test_no_target_or_id_columns():
     out = prepare(pd.DataFrame([_row()]))
     assert "SeriousDlqin2yrs" not in out.columns and "Id" not in out.columns
